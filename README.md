@@ -1,8 +1,8 @@
 
 <div align="center">
 
-| | | |
-|:---:|:---:|:---:|
+| | | 
+|:---:|:---:|
 | <img src="assets/piano.jpg" width="260"> | <img src="assets/guitar.jpg" width="260"> |
 | *piano* | *guitar* |
     
