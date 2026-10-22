@@ -4,7 +4,7 @@
 | | | |
 |:---:|:---:|:---:|
 | <img src="assets/piano.jpg" width="260"> | <img src="assets/guitar.jpg" width="260"> |
-| *home* | *piano* | *guitar* |
+| *piano* | *guitar* |
     
 </div>
 
