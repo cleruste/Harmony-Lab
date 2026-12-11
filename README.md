@@ -10,9 +10,9 @@
 
 ## · web version
 
-play it in the browser: **https://cleruste.github.io/Harmony-Lab/**
+play it in the browser: **https://leruste.org/Harmony-Lab/**
 
-the prebuilt static site lives in `docs/` and is served by GitHub Pages (settings → pages → deploy from branch → `/docs`). to rebuild it after changing the code:
+the site is built and deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to the default branch. to build it locally:
 
 ```bash
 rustup target add wasm32-unknown-unknown
