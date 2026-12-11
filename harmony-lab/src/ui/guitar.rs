@@ -1,12 +1,12 @@
 use eframe::egui;
-use rodio::{OutputStreamHandle, Sink};
+use std::rc::Rc;
 use crate::core::voicings::{generate_voicings, Voicing, OPEN_PCS};
 use crate::core::theory::{ChordPattern, NOTE_NAMES, SCALES};
-use crate::core::audio::GuitarWave;
+use crate::core::audio::{Audio, GuitarWave};
 use crate::ui::shared::{theory_panel, top_controls_panel};
 
 pub struct AppGuitar {
-    handle: OutputStreamHandle,
+    audio: Rc<Audio>,
     root: usize,
     scale_idx: usize,
     chord_deg: Option<usize>,
@@ -17,9 +17,9 @@ pub struct AppGuitar {
 }
 
 impl AppGuitar {
-    pub fn new(handle: OutputStreamHandle) -> Self {
+    pub fn new(audio: Rc<Audio>) -> Self {
         Self {
-            handle,
+            audio,
             root: 0,
             scale_idx: 1,
             chord_deg: None,
@@ -31,10 +31,7 @@ impl AppGuitar {
     }
 
     fn play(&self, freq: f32) {
-        if let Ok(sink) = Sink::try_new(&self.handle) {
-            sink.append(GuitarWave::new(freq));
-            sink.detach();
-        }
+        self.audio.play(GuitarWave::new(freq));
     }
 
     fn current_scale(&self) -> Vec<usize> {

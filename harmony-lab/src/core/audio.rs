@@ -92,3 +92,29 @@ impl Source for GuitarWave {
     fn sample_rate(&self) -> u32 { self.sample_rate }
     fn total_duration(&self) -> Option<Duration> { Some(Duration::from_secs(3)) }
 }
+
+/// Lazily-opened audio output shared by the instruments.
+/// The device is opened on the first note so that, in a browser,
+/// the AudioContext is created after a user gesture.
+#[derive(Default)]
+pub struct Audio {
+    output: std::cell::RefCell<Option<(rodio::OutputStream, rodio::OutputStreamHandle)>>,
+}
+
+impl Audio {
+    pub fn play<S>(&self, source: S)
+    where
+        S: Source<Item = f32> + Send + 'static,
+    {
+        let mut output = self.output.borrow_mut();
+        if output.is_none() {
+            *output = rodio::OutputStream::try_default().ok();
+        }
+        if let Some((_, handle)) = output.as_ref() {
+            if let Ok(sink) = rodio::Sink::try_new(handle) {
+                sink.append(source);
+                sink.detach();
+            }
+        }
+    }
+}

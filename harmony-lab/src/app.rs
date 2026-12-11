@@ -1,5 +1,4 @@
 use eframe::egui;
-use rodio::OutputStream;
 use crate::ui::{home, piano::AppPiano, guitar::AppGuitar};
 use crate::core::theory::DEFAULT_COLORS;
 
@@ -22,8 +21,6 @@ pub struct MainApp {
     pub piano_app: Option<AppPiano>, 
     #[serde(skip)]
     pub guitar_app: Option<AppGuitar>,
-    #[serde(skip)]
-    _stream: Option<OutputStream>,
 }
 
 
@@ -34,13 +31,12 @@ impl Default for MainApp {
             palette: DEFAULT_COLORS,
             piano_app: None,
             guitar_app: None,
-            _stream: None,
         }
     }
 }
 
 impl MainApp {
-    pub fn new(cc: &eframe::CreationContext<'_>, piano: AppPiano, guitar: AppGuitar, stream: OutputStream) -> Self {
+    pub fn new(cc: &eframe::CreationContext<'_>, piano: AppPiano, guitar: AppGuitar) -> Self {
         // load from disk
         let mut app: Self = cc.storage
             .and_then(|s| eframe::get_value(s, eframe::APP_KEY))
@@ -49,7 +45,6 @@ impl MainApp {
         // runtime re-injection
         app.piano_app = Some(piano);
         app.guitar_app = Some(guitar);
-        app._stream = Some(stream);
         
         app
     }

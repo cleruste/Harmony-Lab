@@ -1,8 +1,8 @@
 use eframe::egui;
-use rodio::{OutputStreamHandle, Sink};
+use std::rc::Rc;
 
 use crate::core::theory::{ChordPattern, NOTE_NAMES, SCALES};
-use crate::core::audio::PianoWave;
+use crate::core::audio::{Audio, PianoWave};
 use crate::ui::shared::{theory_panel, top_controls_panel};
 
 struct KeyData {
@@ -45,7 +45,7 @@ pub fn setup_custom_fonts(ctx: &egui::Context) {
 }
 
 pub struct AppPiano {
-    handle: OutputStreamHandle,
+    audio: Rc<Audio>,
     keys: Vec<KeyData>,
     root: usize,
     scale_idx: usize,
@@ -54,9 +54,9 @@ pub struct AppPiano {
 }
 
 impl AppPiano {
-    pub fn new(handle: OutputStreamHandle) -> Self {
+    pub fn new(audio: Rc<Audio>) -> Self {
         Self {
-            handle,
+            audio,
             keys: generate_keys(),
             root: 0,
             scale_idx: 1,
@@ -66,10 +66,7 @@ impl AppPiano {
     }
 
     fn play(&self, freq: f32) {
-        if let Ok(sink) = Sink::try_new(&self.handle) {
-            sink.append(PianoWave::new(freq));
-            sink.detach();
-        }
+        self.audio.play(PianoWave::new(freq));
     }
 
     fn current_scale(&self) -> Vec<usize> {
